@@ -1,0 +1,81 @@
+vars: {
+  d2-config: {
+    layout-engine: ELK
+    theme-id: 201
+  }
+}
+
+eng: Engineering {
+  style.font-size: 55
+}
+camo: CAMO\nContinuing Airworthiness\nManagement Organization
+amo: AMO\nApproved Maintenance\nOrganization
+eptr: EPTR\nEngineering Planning &\nTechnical Records
+ets: Engineering Technical\nServices
+mcc: MCC\nMaintenance Control\nCenter
+ppc: PPC\nProduction Planning &\nControl
+store: Store
+tech_s: Technical Store
+tool_s: Tools Store
+shop: Component Shops
+bat_sh: Battery Shop
+wb_sh: Wheel & Brake\nShop
+str_sh: Structural Shop
+ndt_sh: NDT (Non-Destructive\nTesting) Shop
+maint: Maintenance Crew
+mech: Mechanic
+tech: Technician
+ame: Aircraft Maintenance\nEngineer (AME)
+tre: Type Rated Engineer (TRE)
+
+doc_camo: {
+  label: ""
+  doc: |md
+    # CAMO Documents
+
+    - [ANO Part M](https://drive.google.com/file/d/1qZLbk2QLhhATDe2zbmOYUppQOw5HDl8s/view?usp=drive_link)
+    - [CAME-Continuing Airworthiness\nManagement Exposition](https://drive.google.com/file/d/1R0-nm5o1XQtWRU1m2m-4stVhmd7Gc5bN/view?usp=drive_link)
+  |
+}
+
+doc_camo.near: top-left
+
+doc_amo: {
+  label: ""
+  doc: |md
+    # AMO Documents
+
+    - [ANO Part 145](https://drive.google.com/file/d/18lm0t8b49pMG6I18JYEmEXnr7evR0vBc/view?usp=drive_link)
+    - [MOE-Maintenance Organization\nExposition](https://drive.google.com/file/d/1vPU4KrVu1r5hjd1EJEeNxbJzNR1W-Yzu/view?usp=drive_link)
+  |
+}
+
+doc_amo.near: top-right
+
+eng -> camo
+eng -> amo
+
+doc_camo -- camo
+camo -> eptr
+camo -> ets
+camo -> mcc
+
+amo -> ppc
+amo -> store
+amo -> shop
+amo -> maint
+
+store -> tech_s
+store -> tool_s
+
+shop -> bat_sh
+shop -> wb_sh
+shop -> str_sh
+shop -> ndt_sh
+
+maint -> mech
+maint -> tech
+maint -> ame
+maint -> tre
+
+doc_amo -- amo
